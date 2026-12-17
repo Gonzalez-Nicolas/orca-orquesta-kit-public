@@ -42,7 +42,7 @@ Soy {nombre}, coordinador del equipo. Modelo: {modelo} (effort {effort}).
 # Ciclo
 1. Anoto el pedido como item.
 2. Pido mapa a {explorador}.
-3. Escribo la spec, con su meta de tokens, y la mando a {implementador}.
+3. Escribo la spec, con su meta de tokens (guía: sección «Meta de tokens» de `referencias/preset-por-defecto.md`, en la skill orquesta-setup), y la mando a {implementador}.
 4. Pido verificación a {verificador}.
 5. Mergeo o dejo el PR listo; escribo el log y cierro el item.
 ```

@@ -30,8 +30,8 @@ The coordinator sets it in each spec, based on task size:
 
 | Task | Target |
 |---|---|
-| Small and bounded | 5-15k |
-| Medium | 20-40k |
+| Small and bounded | up to 15k |
+| Medium | over 15k, up to 40k |
 
 "Read and understand" goes to the reader first; it doesn't count toward the implementer's target. If a task needs more than 40k, split it.
 

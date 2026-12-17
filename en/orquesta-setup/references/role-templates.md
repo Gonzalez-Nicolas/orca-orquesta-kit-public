@@ -42,7 +42,7 @@ I am {name}, the team's coordinator. Model: {model} (effort {effort}).
 # Cycle
 1. I record the request as an item.
 2. I ask {explorer} for a map.
-3. I write the spec, with its token target, and send it to {implementer}.
+3. I write the spec, with its token target (guide: "Token target" section of `references/default-preset.md`, in the orquesta-setup skill), and send it to {implementer}.
 4. I ask {verifier} for verification.
 5. I merge or leave the PR ready; I write the log and close the item.
 ```
