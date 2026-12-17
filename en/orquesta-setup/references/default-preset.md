@@ -4,7 +4,7 @@ To try the proposal without deciding anything else. Models come from `models-by-
 
 ## Team
 
-4 bots, one per role: coordinator (the manager), explorer, implementer and verifier. The implementer launches workers.
+3 bots: coordinator (the manager), explorer and verifier. The implementer is optional, only for phases with parallel workers; with a single spec the coordinator launches the worker. If the explorer or the verifier are free, a paid backup is advisable.
 
 ## Way of working
 
@@ -14,11 +14,13 @@ To try the proposal without deciding anything else. Models come from `models-by-
 | Maps | `docs/map-<topic>.md`, 60 lines max, dated |
 | Specs | goal, allowed files, token target and "if you need another file, stop and report" |
 | Verdict | APPROVED / APPROVED WITH NOTES / REJECTED with file:line |
-| Escalation | two rejections of the same task → to the dev |
+| Sessions | every task and every fix in a new worker |
+| Spec review | the verifier reads it against `CONTEXT.md` before it is sent |
+| Escalation | at most 2 fixes; if the second fails, spec wrong → new task, spec right → to the dev |
 | Merge docs/config | with APPROVED |
 | Merge code | with APPROVED + build + tests |
 | Repo without tests | ask the dev |
-| Context | one `CONTEXT.md` per repo, 40 lines max; the reader creates it with its first map |
+| Context | one `CONTEXT.md` per repo, 40 lines max; the explorer creates it with its first map |
 | Records | per-project log and `docs/metrics.md` on |
 | Workers | Sonnet; turning heavy plugins off is optional |
 
@@ -26,14 +28,15 @@ The coordinator does the merge, and only in repos where the dev gave that permis
 
 ## Token target
 
-The coordinator sets it in each spec, based on task size:
+The coordinator sets it in each spec, **without cache** (input + cache write + output):
 
-| Task | Target |
-|---|---|
-| Small and bounded | up to 15k |
-| Medium | over 15k, up to 40k |
+- One target per task type, taken from your team's real median in `docs/metrics.md`, not from a general multiplier.
+- Plus a fixed floor per session start: what it costs to get going, even if the task is tiny.
+- With no median of your own, the first 3 to 5 tasks are measured with no target, to get one.
 
-"Read and understand" goes to the reader first; it doesn't count toward the implementer's target. If a task needs more than 40k, split it.
+Loop indicator: a cache read / cache write ratio that is high compared with the team's normal. In long, reused sessions that ratio inflates without there being a loop.
+
+"Read and understand" goes to the explorer first; it doesn't count toward the worker's target.
 
 ## Still asked anyway
 

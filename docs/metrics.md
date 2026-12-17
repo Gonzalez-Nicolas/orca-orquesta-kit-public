@@ -20,3 +20,5 @@ Una fila por tarea y bot. Solo números reales; "n/d" si no se sabe.
 | 2026-12-17 | orca-orquesta-kit | Simulacros 1 y 2 | probador | sonnet-5-5 | n/d | n/d | n/d | n/d | 40k | n/d |
 | 2026-12-17 | orca-orquesta-kit | Cierre (métricas) | implementador | sonnet-5-5 | 6 | 2526 | 234780 | 1358 | - | - (parcial, medido al pasar la tarea) |
 | 2026-12-17 | orca-orquesta-kit | todo | coordinador | opus | n/d | n/d | n/d | n/d | - | sin script |
+| 2026-12-17 | kit | F6 flujo v2 | worker | claude-sonnet-5-5 | 18 | 86154 | 620699 | 19552 | 100k | no cumplida: 105724 sin caché (medido antes del PR) |
+| 2026-12-17 | kit | F6 fix 1 | worker | claude-sonnet-5-5 | 12 | 41019 | 286523 | 4543 | 60k | cumplida: 45574 sin caché (medido antes del commit) |

@@ -8,9 +8,9 @@ _Versión en español: [README.md](README.md)_
 
 ## The mechanics in brief
 
-- Four roles, always: **coordinate**, **read and map**, **implement**, **verify**. One bot may cover more than one.
+- **Coordinate**, **read and map**, **implement** (workers) and **verify**. One bot may cover more than one; the implementer is optional, only for phases with parallel workers.
 - The expensive model only writes and decides; the cheap one reads and verifies.
-- The implementer gets a closed list of files and a token target.
+- Each worker gets a closed list of files and a token target.
 - State lives in Orca items and bots talk through direct messages.
 - Per-repo permissions are granted at the start.
 

@@ -8,9 +8,9 @@ _English version: [README.en.md](README.en.md)_
 
 ## La mecánica en breve
 
-- Cuatro roles, siempre: **coordinar**, **leer y mapear**, **implementar**, **verificar**. Un bot puede cubrir más de uno.
+- **Coordinar**, **leer y mapear**, **implementar** (workers) y **verificar**. Un bot puede cubrir más de uno; el implementador es opcional, solo para fases con workers en paralelo.
 - Lo caro solo escribe y decide; lo barato lee y verifica.
-- El implementador recibe una lista cerrada de archivos y una meta de tokens.
+- Cada worker recibe una lista cerrada de archivos y una meta de tokens.
 - El estado vive en los items de Orca y los bots se hablan por mensajes directos.
 - Los permisos por repo se dan al inicio.
 

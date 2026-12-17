@@ -47,11 +47,11 @@ One question at a time, in this order:
    - coordinator's autonomy to merge;
    - when you want to be bothered.
 5. Which repos will they work on? Check them with `orca repo list`; if one is missing, ask the dev to add it to Orca and carry on with the interview meanwhile.
-6. Permissions, **one short question per bot**: what may it do in each repo (read, write, run build/tests, push, open PRs, merge)? Ask with the default design too. In the reader's question add the OK to commit only `docs/map-*.md` directly; in yours, the OK to commit `docs/log.md` and `docs/metrics.md`. Note their exact words.
+6. Permissions, **one short question per bot**: what may it do in each repo (read, write, run build/tests, push, open PRs, merge)? Ask with the default design too. In the explorer's question add the OK to commit only `docs/map-*.md` directly; in yours, the OK to commit `docs/log.md` and `docs/metrics.md`. Note their exact words.
 
 If the dev picks the default, read `references/default-preset.md`. In either case, read `references/models-by-role.md` to assign models.
 
-Check that the 4 roles (coordinate, read and map, implement, verify) are covered. If one is missing, say so and ask the dev to assign it.
+Check that coordinate, read and map, and verify each have a bot. If one is missing, say so and ask the dev to assign it. Workers implement; the implementer bot is optional, only for phases with parallel workers.
 
 Before proposing, run `orca bot list`. Reuse an existing bot only if the dev confirms it is for this team; otherwise propose a new one.
 
@@ -94,6 +94,16 @@ orca orchestration send --to bot:<name> --type handoff --subject 'Initial config
 
 The file carries the SOUL.md, the MEMORY.md, the dev's OK **quoted verbatim** (a bot changes its SOUL.md only if its owner asks), the permissions and the request: "save these files in your home; in SOUL.md don't replace what Orca already wrote (title, purpose and `## Never`): insert the template block before `## Never`, adding nothing inside that section; fill `{model}` and `{effort}` in your SOUL.md with what you are running on and report them in your reply". If a bot doesn't know them, ask the dev and send it the answer; if nobody knows, write "agent default".
 
+The team is built with these rules (details are in the references; tell the dev in the item 2 summary):
+
+- a direct worker when the task is a single spec; the implementer only with 2+ parallel workers;
+- a new session for every task and every fix, and a new chat for every request to the paid backup;
+- at most 2 fixes; then the coordinator decides (new task or escalate to the dev);
+- the verifier reviews each spec against `CONTEXT.md` before it is sent (recommend one per repo);
+- token targets without cache, from the team's real median;
+- instead of the coordinator's look-around, a scheduled script with no model (`references/mechanics.md`), if the dev accepts it;
+- if the free explorer or verifier goes down, small work goes to the paid backup and large work is asked about.
+
 5. Write your own SOUL.md and MEMORY.md as coordinator, with the same rule: keep what Orca already wrote and insert yours before `## Never`.
 6. Wait for the replies. Don't poll: each reply wakes you.
 
@@ -101,7 +111,9 @@ The file carries the SOUL.md, the MEMORY.md, the dev's OK **quoted verbatim** (a
 
 Ask the dev for a real **test repo**, and agree on a small task. Before starting, check again with `orca repo list` that it and the interview repos are listed; if one is missing, ask for it and wait. Go through the whole cycle:
 
-map → spec → implementation → verification → merge or PR ready
+map → spec → spec review → implementation → verification → merge or PR ready
+
+If the trial is a single spec, you launch the worker yourself.
 
 Follow the common rules as if it were real work. At the end, report:
 
@@ -116,7 +128,7 @@ Apply the adjustments only with the dev's OK.
 | Mistake | What to do |
 |---|---|
 | Asking several questions at once | One per message |
-| Skipping verification because the change is small | The 4 roles always exist |
+| Skipping verification because the change is small | Verification is never skipped; only the implementer is optional |
 | Granting permissions "while at it" | Only the ones the dev granted |
 | Putting state on an item and expecting it to notify | It doesn't: send a message |
 | Typing `orca` flags without checking them | Confirm them with the command's `--help` |

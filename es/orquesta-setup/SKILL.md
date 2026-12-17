@@ -47,11 +47,11 @@ Una pregunta por vez, en este orden:
    - autonomía del coordinador para mergear;
    - cuándo querés que te molesten.
 5. ¿En qué repos van a trabajar? Verificalos con `orca repo list`; si falta uno, pedí que lo agregue a Orca y seguí con la entrevista mientras tanto.
-6. Permisos, **una pregunta corta por bot**: ¿qué puede hacer en cada repo (leer, escribir, correr build/tests, pushear, abrir PR, mergear)? Preguntalo también con el diseño por defecto. En la del lector sumá el OK para commitear directo solo `docs/map-*.md`; en la tuya, el OK para commitear `docs/log.md` y `docs/metrics.md`. Anotá sus palabras textuales.
+6. Permisos, **una pregunta corta por bot**: ¿qué puede hacer en cada repo (leer, escribir, correr build/tests, pushear, abrir PR, mergear)? Preguntalo también con el diseño por defecto. En la del explorador sumá el OK para commitear directo solo `docs/map-*.md`; en la tuya, el OK para commitear `docs/log.md` y `docs/metrics.md`. Anotá sus palabras textuales.
 
 Si elige por defecto, leé `referencias/preset-por-defecto.md`. En cualquier caso, para asignar modelos leé `referencias/modelos-por-rol.md`.
 
-Controlá que los 4 roles (coordinar, leer y mapear, implementar, verificar) queden cubiertos. Si falta uno, decilo y pedí que lo asigne.
+Controlá que coordinar, leer y mapear y verificar tengan bot. Si falta uno, decilo y pedí que lo asigne. Implementan los workers; el bot implementador es opcional, solo para fases con workers en paralelo.
 
 Antes de proponer, corré `orca bot list`. Reusá un bot existente solo si el dev confirma que es para este equipo; si no, proponé uno nuevo.
 
@@ -94,6 +94,16 @@ orca orchestration send --to bot:<nombre> --type handoff --subject 'Configuraci�
 
 El archivo lleva el SOUL.md, el MEMORY.md, el OK del dev **citado textual** (un bot cambia su SOUL.md solo si lo pide el dueño), los permisos y el pedido: "guardá estos archivos en tu home; en SOUL.md no reemplaces lo que Orca ya escribió (título, purpose y `## Never`): insertá el bloque de la plantilla antes de `## Never`, sin agregar nada dentro de esa sección; completá en tu SOUL.md `{modelo}` y `{effort}` con los que estás corriendo e informalos en tu respuesta". Si un bot no los sabe, preguntale al dev y mandale el dato; si nadie lo sabe, va "por defecto del agente".
 
+El equipo queda armado con estas reglas (el detalle está en las referencias; contáselas al dev en el resumen del punto 2):
+
+- worker directo si la tarea es una sola spec; implementador solo con 2+ workers en paralelo;
+- sesión nueva para cada tarea y cada fix, y chat nuevo para cada pedido al respaldo de pago;
+- máximo 2 fixes; después decide el coordinador (tarea nueva o escalar al dev);
+- el verificador revisa cada spec contra `CONTEXT.md` antes de mandarla (recomendá uno por repo);
+- metas de tokens sin caché, según la mediana real del equipo;
+- en lugar del look-around del coordinador, un script programado sin modelo (`referencias/mecanica.md`), si el dev lo acepta;
+- si cae el explorador o el verificador gratis, lo chico va al respaldo de pago y lo grande se consulta.
+
 5. Escribí tu propio SOUL.md y MEMORY.md como coordinador, con la misma regla: conservá lo que Orca ya escribió e insertá lo tuyo antes de `## Never`.
 6. Esperá las respuestas. No hagas polling: cada respuesta te despierta.
 
@@ -101,7 +111,9 @@ El archivo lleva el SOUL.md, el MEMORY.md, el OK del dev **citado textual** (un 
 
 Pedile al dev un **repo de prueba** real, y acordá una tarea chica. Antes de empezar, comprobá de nuevo con `orca repo list` que ese repo y los de la entrevista figuren; si falta alguno, pedilo y esperá. Recorré el ciclo completo:
 
-mapa → spec → implementación → verificación → merge o PR listo
+mapa → spec → revisión de spec → implementación → verificación → merge o PR listo
+
+Si la prueba es una sola spec, lanzás vos el worker.
 
 Seguí las reglas comunes como si fuera trabajo real. Al final reportá:
 
@@ -116,7 +128,7 @@ Aplicá los ajustes solo con el OK del dev.
 | Error | Qué hacer |
 |---|---|
 | Hacer varias preguntas juntas | Una por mensaje |
-| Saltear verificar porque el cambio es chico | Los 4 roles existen siempre |
+| Saltear verificar porque el cambio es chico | Verificar no se saltea; solo el implementador es opcional |
 | Dar permisos "de paso" | Solo los que el dev dio |
 | Poner estado en un item esperando que avise | No avisa: mandá un mensaje |
 | Escribir flags de `orca` sin verificarlos | Confirmalos con `--help` del comando |

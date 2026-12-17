@@ -8,12 +8,30 @@ Goal: <what must be done>
 Allowed files (closed list):
 - <path>
 Done when: <checkable criterion>
-Token target: <number>
+Token target: <number without cache, or "no target" while measuring>
 If you need another file, stop and report.
 Report: PR link and real tokens ("n/a" if you don't have them, no estimates).
 ```
 
 Phases of 3 to 6 items.
+
+## Who launches the worker
+
+- A single spec in the task: the coordinator launches the worker itself and the implementer takes no part.
+- 2 or more workers in parallel in the same phase: that is when the implementer comes in; it is optional and exists only for that.
+
+## Always a new session
+
+- Every task and every fix starts in a new worker.
+- The paid backup verifier gets each request in a new chat: `orca orchestration send --to bot:<backup> --type question --chat new ...`.
+
+## Spec review
+
+Before a spec is sent, the verifier reads it against the repo's `CONTEXT.md` and flags:
+
+- files missing from the closed list;
+- an ambiguous "done" criterion;
+- verification commands that don't exist.
 
 ## Verdict
 
@@ -31,7 +49,7 @@ One of three phrases on the first line:
 | Code | APPROVED + build + tests |
 | Repo without tests | ask the dev |
 
-Exception with no verdict, only with the dev's OK: direct commits of `docs/map-*.md` (reader), `docs/log.md` and `docs/metrics.md` (coordinator).
+Exception with no verdict, only with the dev's OK: direct commits of `docs/map-*.md` (explorer), `docs/log.md` and `docs/metrics.md` (coordinator).
 
 The PR for `CONTEXT.md`, or for maps without the standing OK, does go through the verifier (short review) before the coordinator merges it.
 
@@ -39,9 +57,19 @@ Only in repos where the dev gave merge permission. If the dev chose a different 
 
 ## Escalation
 
-- Two rejections of the same task → escalate to the dev, with both verdicts.
-- A file is missing from the spec → the implementer stops; the coordinator extends the list or redefines the task.
-- A bot out of quota → use the backup; if there is none, tell the dev.
+- After the original implementation there are at most 2 fixes, each with a new worker and a minimal spec.
+- If the second fix fails, it goes back to the coordinator with the verifier's report. If the spec was wrong, it is rewritten as a new task; if it was right, escalate to the dev.
+- A file is missing from the spec → the worker stops; the coordinator extends the list or redefines the task.
+- A bot out of quota → use the backup; if there is none, tell the dev. For the free explorer and verifier the rule below applies.
+
+### Free explorer or verifier outage
+
+| Task | What to do |
+|---|---|
+| Small: fix, script, spec or diff review | Goes straight to the paid backup, without asking the dev |
+| Large: new feature, code across several files, writing maps or reading a lot of code | Ask the dev |
+
+Each case is recorded in `docs/metrics.md`, with "outage cover for <role>" in the task column, to measure what outages cost.
 
 ## Items and messages
 
@@ -64,9 +92,13 @@ How to get them: Claude Code stores the `usage` field in `~/.claude/projects/<fo
 
 Real numbers only, no estimates. Unknown values are "n/a". A script to measure them is optional, for when you have one.
 
+Targets are measured **without cache**: input + cache write + output.
+
+Loop indicator: a cache read / cache write ratio that is high compared with the team's normal. In long, reused sessions that ratio inflates without there being a loop.
+
 ## CONTEXT.md per repo
 
-40 lines max: what the project is, how to run and test it, main structure and conventions. The reader creates it with its first map (in a PR). Update it when any of that changes.
+Have one per repo: specs are reviewed against it. 40 lines max: what the project is, stack, real build and test commands, conventions and where things are. The explorer creates it with its first map (in a PR). Update it when any of that changes.
 
 ## Workers
 
