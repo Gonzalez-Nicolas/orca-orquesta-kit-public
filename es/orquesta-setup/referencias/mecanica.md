@@ -35,15 +35,15 @@ Cantidad de bots, nombres, modelo y effort de cada uno, juntar roles en un bot, 
 - Con mensajes directos de Orca:
 
 ```sh
-orca orchestration send --to bot:<nombre> --type handoff --subject "<asunto>" --body "<texto>"
-orca orchestration send --to bot:<nombre> --type question --subject "<asunto>" --body "<pregunta>"
-orca orchestration reply --id <msg> --body "<respuesta>"
+orca orchestration send --to bot:<nombre> --type handoff --subject '<asunto>' --body '<texto>'
+orca orchestration send --to bot:<nombre> --type question --subject '<asunto>' --body '<pregunta>'
+orca orchestration reply --id <msg> --body '<respuesta>'
 ```
 
 - `handoff`: el otro bot se hace cargo. `question`: te responde.
 - La respuesta despierta al que preguntó. No hace falta revisar en bucle.
 - Cambiar el estado de un item o mandar un `status` **no despierta a nadie**.
-- Para textos largos, usá `--body-file <ruta>` en lugar de `--body`.
+- El texto libre va entre comillas simples. Para textos largos o con apóstrofos, usá `--body-file <ruta>` en lugar de `--body`.
 
 ## Cuándo se molesta al dev
 

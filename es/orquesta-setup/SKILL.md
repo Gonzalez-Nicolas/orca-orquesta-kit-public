@@ -64,9 +64,10 @@ Debajo: repos, métricas, autonomía de merge y cuándo molestar.
 Proponé los nombres vos, según el estilo elegido. Vos ya sos el coordinador: no te ofrezcas a vos mismo. Un comando por cada bot restante:
 
 ```sh
-orca bot create --offer --name "<nombre>" --purpose "<una oración>" --agent <agente> --model <id> --effort <nivel>
+orca bot create --offer --name '<nombre>' --purpose '<una oración>' --agent <agente> --model <id> --effort <nivel>
 ```
 
+- El texto libre va entre comillas simples, para que la shell no expanda `$` ni backticks. Evitá apóstrofos adentro.
 - `--purpose` queda como primera línea del SOUL.md del bot.
 - Usá ids de modelo que el dev confirmó. No inventes ids.
 - El bot recién existe cuando el dev aprieta **Create bot** (puede editar la tarjeta antes). Esperá a que acepte cada una.
@@ -82,12 +83,12 @@ Leé `referencias/plantillas-roles.md` y `referencias/reglas-comunes.md`.
 4. Mandá a cada bot su configuración por handoff:
 
 ```sh
-orca orchestration send --to bot:<nombre> --type handoff --subject "Configuración inicial" --body-file <ruta>
+orca orchestration send --to bot:<nombre> --type handoff --subject 'Configuración inicial' --body-file <ruta>
 ```
 
-El archivo lleva el SOUL.md, el MEMORY.md, los permisos que el dev dio (con sus palabras) y el pedido: "guardá estos archivos en tu home, conservá la primera línea de tu SOUL.md y respondé cuando esté".
+El archivo lleva el SOUL.md, el MEMORY.md, los permisos que el dev dio (con sus palabras) y el pedido: "guardá estos archivos en tu home; en SOUL.md no reemplaces lo que Orca ya escribió: conservá la primera línea y la sección `Never`, y agregá lo de la plantilla; respondé cuando esté".
 
-5. Escribí tu propio SOUL.md y MEMORY.md como coordinador.
+5. Escribí tu propio SOUL.md y MEMORY.md como coordinador, con la misma regla: conservá lo que Orca ya escribió y agregá.
 6. Esperá las respuestas. No hagas polling: cada respuesta te despierta.
 
 ## Paso 5: prueba

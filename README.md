@@ -4,7 +4,7 @@ Kit para armar en Orca un equipo de bots que trabaja orquestado. Le pasás el ki
 
 También sirve para entender el sistema aunque no lo instales.
 
-_English version: README.en.md (próximamente)_
+_English version: [README.en.md](README.en.md)_
 
 ## La mecánica en breve
 

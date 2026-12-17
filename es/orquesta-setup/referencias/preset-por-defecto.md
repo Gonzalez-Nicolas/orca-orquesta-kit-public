@@ -24,6 +24,17 @@ Para probar la propuesta sin decidir nada más. Los modelos salen de `modelos-po
 
 El merge lo hace el coordinador y solo en repos donde el dev dio ese permiso.
 
+## Meta de tokens
+
+El coordinador la fija en cada spec, según el tamaño de la tarea:
+
+| Tarea | Meta |
+|---|---|
+| Chica y acotada | 5-15k |
+| Mediana | 20-40k |
+
+"Leer y entender" va antes al lector; no entra en la meta del implementador. Si la tarea pide más de 40k, partila.
+
 ## Qué se pregunta igual
 
 Proveedores y modelos, estilo de nombres y repos.
