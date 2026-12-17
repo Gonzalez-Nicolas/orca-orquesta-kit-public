@@ -31,6 +31,8 @@ One of three phrases on the first line:
 | Code | APPROVED + build + tests |
 | Repo without tests | ask the dev |
 
+Exception with no verdict, only with the dev's OK: direct commits of `docs/map-*.md` (reader), `docs/log.md` and `docs/metrics.md` (coordinator).
+
 Only in repos where the dev gave merge permission. If the dev chose a different autonomy, theirs wins.
 
 ## Escalation
@@ -45,7 +47,7 @@ State lives in items (`orca bot item add`, `comment`, `done`; see each one's `--
 
 ## Per-project log
 
-One `docs/log.md` file per project, one line per closed task: date, task, who implemented, verdict, PR.
+One `docs/log.md` file per project, one line per closed task: date, task, who implemented, verdict, PR. The coordinator writes it in a docs commit when each phase closes.
 
 ## Metrics (if on)
 
@@ -54,12 +56,18 @@ One `docs/log.md` file per project, one line per closed task: date, task, who im
 | date | project | task | bot | model | input | cache write | cache read | output | target | met |
 |---|---|---|---|---|---|---|---|---|---|---|
 
+The implementer and the verifier report their tokens; the coordinator writes the rows in the same docs commit as the log.
+
 Real numbers only. Unknown values are "n/a". A script to measure them is optional, for when you have one.
 
 ## CONTEXT.md per repo
 
-40 lines max: what the project is, how to run and test it, main structure and conventions. Update it when any of that changes.
+40 lines max: what the project is, how to run and test it, main structure and conventions. The reader creates it with its first map (in a PR). Update it when any of that changes.
 
 ## Workers
 
-With heavy plugins off: they load context in every session and raise the cost.
+With heavy plugins off: they load context in every session and raise the cost. Turn them off per repo in `.claude/settings.json` (with the dev's permission, and committed so new worktrees get it):
+
+```json
+{ "enabledPlugins": { "<plugin>@<marketplace>": false } }
+```

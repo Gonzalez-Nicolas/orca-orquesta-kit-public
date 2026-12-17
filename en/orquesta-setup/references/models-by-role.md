@@ -3,9 +3,22 @@
 | Role | With several providers | Claude Code only |
 |---|---|---|
 | Coordinates | Opus | Opus |
-| Implements | Sonnet (workers) | Sonnet (workers) |
+| Implements | Sonnet (bot and workers) | Sonnet (bot and workers) |
 | Reads and maps | the cheapest/free one (Gemini, local model, etc.) | Haiku |
-| Verifies | the cheapest/free one | Haiku (Sonnet if tests are complex) |
+| Verifies | the cheapest/free one | Haiku |
+
+The verifier moves to a higher model (Sonnet) if it fails or wrongly approves twice.
+
+## Effort by role
+
+| Role | Effort |
+|---|---|
+| Coordinates | high |
+| Implements (bot and workers) | medium |
+| Reads and maps | low |
+| Verifies | medium |
+
+On Claude the values are `low`, `medium`, `high`, `xhigh` and `max`. Other agents may use others: confirm on the card.
 
 ## Claude Code only
 
@@ -22,5 +35,5 @@ If a free or cheap provider runs out of quota, an alternate bot covers that role
 ## When building the card
 
 - `--agent` is the agent that runs the bot; `--model` and `--effort`, the model and its reasoning level.
-- Use only agents and ids the dev has configured. If unsure about an id, ask.
+- Use only agents and ids the dev has configured. Confirm each id with the dev or let them pick it on the card, and note the one chosen.
 - If a provider needs installation or an account, say what's missing; the dev does it.

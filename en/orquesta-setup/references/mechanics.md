@@ -19,7 +19,7 @@ Number of bots, names, model and effort of each, merging roles into one bot, bac
 | Coordinates | Talks to the dev, writes specs, decides and merges | High |
 | Reads and maps | Explores the repo and writes short maps | Low |
 | Implements | Launches workers that change code per the spec | Medium |
-| Verifies | Reviews the change and gives a verdict | Low (medium if tests are complex) |
+| Verifies | Reviews the change and gives a verdict | Low (medium if it fails or wrongly approves twice) |
 
 ## Task cycle
 

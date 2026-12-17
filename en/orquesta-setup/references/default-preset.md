@@ -18,9 +18,9 @@ To try the proposal without deciding anything else. Models come from `models-by-
 | Merge docs/config | with APPROVED |
 | Merge code | with APPROVED + build + tests |
 | Repo without tests | ask the dev |
-| Context | one `CONTEXT.md` per repo, 40 lines max |
+| Context | one `CONTEXT.md` per repo, 40 lines max; the reader creates it with its first map |
 | Records | per-project log and `docs/metrics.md` on |
-| Workers | heavy plugins off |
+| Workers | Sonnet, with heavy plugins off |
 
 The coordinator does the merge, and only in repos where the dev gave that permission.
 
@@ -37,4 +37,4 @@ The coordinator sets it in each spec, based on task size:
 
 ## Still asked anyway
 
-Providers and models, naming style and repos.
+Providers and models, naming style, repos and permissions. The merge and metrics values are shown in the summary table and the dev can change them there.

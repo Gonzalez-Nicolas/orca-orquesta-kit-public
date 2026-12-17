@@ -19,7 +19,7 @@ Cantidad de bots, nombres, modelo y effort de cada uno, juntar roles en un bot, 
 | Coordina | Habla con el dev, escribe specs, decide y mergea | Alto |
 | Lee y mapea | Explora el repo y escribe mapas cortos | Bajo |
 | Implementa | Lanza workers que cambian código según la spec | Medio |
-| Verifica | Revisa el cambio y da un veredicto | Bajo (medio si los tests son complejos) |
+| Verifica | Revisa el cambio y da un veredicto | Bajo (medio si falla o aprueba mal dos veces) |
 
 ## Ciclo de una tarea
 

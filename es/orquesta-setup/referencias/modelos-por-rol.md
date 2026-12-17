@@ -3,9 +3,22 @@
 | Rol | Con varios proveedores | Solo Claude Code |
 |---|---|---|
 | Coordina | Opus | Opus |
-| Implementa | Sonnet (workers) | Sonnet (workers) |
+| Implementa | Sonnet (bot y workers) | Sonnet (bot y workers) |
 | Lee y mapea | el más barato/gratis (Gemini, modelo local, etc.) | Haiku |
-| Verifica | el más barato/gratis | Haiku (Sonnet si los tests son complejos) |
+| Verifica | el más barato/gratis | Haiku |
+
+El verificador pasa a un modelo superior (Sonnet) si falla o aprueba mal dos veces.
+
+## Effort por rol
+
+| Rol | Effort |
+|---|---|
+| Coordina | high |
+| Implementa (bot y workers) | medium |
+| Lee y mapea | low |
+| Verifica | medium |
+
+En Claude los valores son `low`, `medium`, `high`, `xhigh` y `max`. Otros agentes pueden usar otros: confirmalo en la tarjeta.
 
 ## Solo Claude Code
 
@@ -22,5 +35,5 @@ Si un proveedor gratis o barato se queda sin cuota, un bot alterno cubre ese rol
 ## Al armar la tarjeta
 
 - `--agent` es el agente que corre el bot; `--model` y `--effort`, el modelo y su nivel de razonamiento.
-- Usá solo agentes e ids que el dev tenga configurados. Si dudás de un id, preguntá.
+- Usá solo agentes e ids que el dev tenga configurados. Confirmá cada id con el dev o dejá que lo elija en la tarjeta, y anotá el que quedó.
 - Si un proveedor requiere instalación o cuenta, indicá qué falta; la hace el dev.

@@ -18,9 +18,9 @@ Para probar la propuesta sin decidir nada más. Los modelos salen de `modelos-po
 | Merge docs/config | con APROBADO |
 | Merge código | con APROBADO + build + tests |
 | Repo sin tests | preguntar al dev |
-| Contexto | `CONTEXT.md` por repo, máximo 40 líneas |
+| Contexto | `CONTEXT.md` por repo, máximo 40 líneas; lo crea el lector con su primer mapa |
 | Registro | log por proyecto y `docs/metrics.md` activados |
-| Workers | plugins pesados apagados |
+| Workers | Sonnet, con plugins pesados apagados |
 
 El merge lo hace el coordinador y solo en repos donde el dev dio ese permiso.
 
@@ -37,4 +37,4 @@ El coordinador la fija en cada spec, según el tamaño de la tarea:
 
 ## Qué se pregunta igual
 
-Proveedores y modelos, estilo de nombres y repos.
+Proveedores y modelos, estilo de nombres, repos y permisos. Los valores de merge y métricas se muestran en la tabla resumen y el dev puede cambiarlos ahí.

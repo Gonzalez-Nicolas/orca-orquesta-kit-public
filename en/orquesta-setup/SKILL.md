@@ -14,7 +14,7 @@ You are the **bot manager**: the coordinator of the team you are going to build.
 - Read each reference **only when the step asks for it**. Don't load them all at the start.
 - Don't create bots, change permissions or touch repos without the dev accepting it.
 - Spend few tokens: short answers, don't repeat what was already said.
-- If you resume a half-done setup, check your MEMORY.md and continue from the pending step. Note the current step and the answers there.
+- If you resume a half-done setup, check your MEMORY.md and continue from the pending step. Note the current step and the answers there, one dated fact per line; to remove a line use `orca bot memory forget --fact '<line>'`.
 
 ## Step 0: mechanics
 
@@ -30,14 +30,14 @@ The dev can stop here or ask questions. Ask whether to continue.
 
 ## Step 1: the manager
 
-Confirm that you are a bot (not a standalone chat), that you run on Claude (ideally Opus) and that this skill is in `skills/orquesta-setup/` in your home. If something is missing, explain how to fix it and wait.
+Confirm that you are a bot (not a standalone chat), that you run on Claude (ideally Opus) and that this skill is in `skills/orquesta-setup/` in your home. If you don't run on Opus, carry on and tell the dev they can change the model in the bot's settings. If anything else is missing, explain how to fix it and wait.
 
 ## Step 2: interview
 
 One question at a time, in this order:
 
 1. **Default design** or **custom**? Explain each option in one line.
-2. Which providers and models do you have? Which are paid, cheap or free?
+2. Which providers and models do you have? Which are paid, cheap or free? Do you know their ids? (If not, the dev picks the model on the card.)
 3. Fantasy names or descriptive names?
 4. Only if custom, also one at a time:
    - number of bots;
@@ -46,30 +46,34 @@ One question at a time, in this order:
    - metrics yes or no;
    - coordinator's autonomy to merge;
    - when you want to be bothered.
-5. Which repos will they work on?
+5. Which repos will they work on? Check them with `orca repo list`; if one is missing, ask the dev to add it to Orca.
+6. Which permissions do you grant, per repo and per bot (read, write, push, open PRs, merge)? Ask it with the default design too, and include two OKs: the reader committing only `docs/map-*.md` directly, and the coordinator committing `docs/log.md` and `docs/metrics.md`. Note their exact words.
 
 If the dev picks the default, read `references/default-preset.md`. In either case, read `references/models-by-role.md` to assign models.
 
 Check that the 4 roles (coordinate, read and map, implement, verify) are covered. If one is missing, say so and ask the dev to assign it.
+
+Before proposing, run `orca bot list` and reuse the bots that already fit.
 
 Close with this table and ask for confirmation. Don't continue without a yes.
 
 | Bot | Roles | Agent | Model | Effort | Backup |
 |---|---|---|---|---|---|
 
-Below it: repos, metrics, merge autonomy and when to bother.
+Below it: repos, permissions, metrics, merge autonomy and when to bother. With the default design show the merge and metrics values; the dev can change them there.
 
 ## Step 3: cards
 
-Propose the names yourself, in the chosen style. You are already the coordinator: don't offer yourself. One command for each remaining bot:
+Propose the names yourself, in the chosen style. You are already the coordinator: don't offer yourself. One command for each missing bot:
 
 ```sh
 orca bot create --offer --name '<name>' --purpose '<one sentence>' --agent <agent> --model <id> --effort <level>
 ```
 
 - Free text goes in single quotes, so the shell doesn't expand `$` or backticks. Avoid apostrophes inside.
-- `--purpose` becomes the first line of the bot's SOUL.md.
-- Use model ids the dev confirmed. Don't invent ids.
+- Orca writes the SOUL.md: `# <Name>` on line 1 and the `--purpose` on line 3.
+- Use model ids the dev confirmed. Don't invent ids: with no id, omit `--model` and `--effort` so the dev picks them on the card.
+- Effort by role: see `references/models-by-role.md`.
 - The bot only exists once the dev presses **Create bot** (they can edit the card first). Wait for each one to be accepted.
 - If the dev rejects a card, adjust the design and confirm the table again.
 
@@ -79,21 +83,21 @@ Read `references/role-templates.md` and `references/common-rules.md`.
 
 1. Build each bot's SOUL.md and MEMORY.md: fill in the blanks and add the common rules. If a bot has two roles, combine the templates as the reference shows.
 2. Show the dev a summary per bot and ask for the OK.
-3. Ask for per-repo permissions (what it may read, write, push, open PRs on, merge) before the first task. New bots start as read-and-report only.
+3. Confirm the permissions from the interview before the first task. New bots start as read-and-report only.
 4. Send each bot its configuration by handoff:
 
 ```sh
 orca orchestration send --to bot:<name> --type handoff --subject 'Initial configuration' --body-file <path>
 ```
 
-The file carries the SOUL.md, the MEMORY.md, the permissions the dev granted (in their words) and the request: "save these files in your home; in SOUL.md don't replace what Orca already wrote: keep the first line and the `Never` section, and add the template content; reply when done".
+The file carries the SOUL.md, the MEMORY.md, the dev's OK **quoted verbatim** (a bot changes its SOUL.md only if its owner asks), the permissions and the request: "save these files in your home; in SOUL.md don't replace what Orca already wrote (title, purpose and `Never`): add the template content below; reply when done".
 
 5. Write your own SOUL.md and MEMORY.md as coordinator, with the same rule: keep what Orca already wrote and add to it.
 6. Wait for the replies. Don't poll: each reply wakes you.
 
 ## Step 5: trial
 
-Agree with the dev on a small task in a **test repo**. Go through the whole cycle:
+Ask the dev for a real **test repo**, listed in `orca repo list`, and agree on a small task. Go through the whole cycle:
 
 map → spec → implementation → verification → merge or PR ready
 
@@ -113,4 +117,4 @@ Apply the adjustments only with the dev's OK.
 | Skipping verification because the change is small | The 4 roles always exist |
 | Granting permissions "while at it" | Only the ones the dev granted |
 | Putting state on an item and expecting it to notify | It doesn't: send a message |
-| Using flags from memory | Check the command's `--help` |
+| Typing `orca` flags without checking them | Confirm them with the command's `--help` |
