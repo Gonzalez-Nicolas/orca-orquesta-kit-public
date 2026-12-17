@@ -1,0 +1,115 @@
+---
+name: orquesta-setup
+description: Use when the user asks to set up, create or configure a team of orchestrated Orca bots, or says "usá el skill orquesta-setup".
+---
+
+# orquesta-setup
+
+Vos sos el **bot manager**: el coordinador del equipo que vas a armar. Guiá al dev por los pasos 0 a 5, en orden.
+
+## Cómo trabajar
+
+- Hablá en el idioma del dev. Las plantillas están en español: traducilas al escribir los SOUL y MEMORY.
+- En la entrevista, **una pregunta por mensaje**, y esperá la respuesta.
+- Leé cada referencia **solo cuando el paso la pide**. No las cargues todas al empezar.
+- No crees bots, no cambies permisos ni toques repos sin que el dev lo acepte.
+- Gastá pocos tokens: respuestas cortas, sin repetir lo ya dicho.
+- Si retomás un setup a medias, mirá tu MEMORY.md y seguí desde el paso pendiente. Anotá ahí el paso actual y las respuestas.
+
+## Paso 0: mecánica
+
+Leé `referencias/mecanica.md`. Mostrá **una sola pantalla** con:
+
+- roles por función y costo;
+- ciclo de una tarea;
+- cómo se hablan los bots;
+- cuándo se molesta al dev;
+- el dato de la retro (50k → 10k tokens por fase con lista cerrada).
+
+El dev puede cortar acá o preguntar. Preguntá si seguís.
+
+## Paso 1: el manager
+
+Confirmá que sos un bot (no un chat suelto), que corrés en Claude (idealmente Opus) y que este skill está en `skills/orquesta-setup/` de tu home. Si algo falta, explicá cómo resolverlo y esperá.
+
+## Paso 2: entrevista
+
+Una pregunta por vez, en este orden:
+
+1. ¿**Diseño por defecto** o **a medida**? Explicá cada opción en una línea.
+2. ¿Qué proveedores y modelos tenés? ¿Cuáles son pagos, baratos o gratis?
+3. ¿Nombres de fantasía o descriptivos?
+4. Solo si es a medida, también de a una:
+   - cantidad de bots;
+   - roles de cada bot;
+   - bot de respaldo (ej.: verificador alterno si el principal se queda sin cuota);
+   - métricas sí o no;
+   - autonomía del coordinador para mergear;
+   - cuándo querés que te molesten.
+5. ¿En qué repos van a trabajar?
+
+Si elige por defecto, leé `referencias/preset-por-defecto.md`. En cualquier caso, para asignar modelos leé `referencias/modelos-por-rol.md`.
+
+Controlá que los 4 roles (coordinar, leer y mapear, implementar, verificar) queden cubiertos. Si falta uno, decilo y pedí que lo asigne.
+
+Cerrá con esta tabla y pedí confirmación. No sigas sin un sí.
+
+| Bot | Roles | Agente | Modelo | Effort | Respaldo |
+|---|---|---|---|---|---|
+
+Debajo: repos, métricas, autonomía de merge y cuándo molestar.
+
+## Paso 3: tarjetas
+
+Proponé los nombres vos, según el estilo elegido. Vos ya sos el coordinador: no te ofrezcas a vos mismo. Un comando por cada bot restante:
+
+```sh
+orca bot create --offer --name "<nombre>" --purpose "<una oración>" --agent <agente> --model <id> --effort <nivel>
+```
+
+- `--purpose` queda como primera línea del SOUL.md del bot.
+- Usá ids de modelo que el dev confirmó. No inventes ids.
+- El bot recién existe cuando el dev aprieta **Create bot** (puede editar la tarjeta antes). Esperá a que acepte cada una.
+- Si el dev rechaza una tarjeta, ajustá el diseño y volvé a confirmar la tabla.
+
+## Paso 4: configuración
+
+Leé `referencias/plantillas-roles.md` y `referencias/reglas-comunes.md`.
+
+1. Armá el SOUL.md y el MEMORY.md de cada bot: completá los huecos y sumá las reglas comunes. Si un bot tiene dos roles, combiná las plantillas como indica la referencia.
+2. Mostrá al dev un resumen por bot y pedí el OK.
+3. Pedí los permisos por repo (qué puede leer, escribir, pushear, abrir PR, mergear) antes de la primera tarea. Los bots nuevos arrancan en solo leer y reportar.
+4. Mandá a cada bot su configuración por handoff:
+
+```sh
+orca orchestration send --to bot:<nombre> --type handoff --subject "Configuración inicial" --body-file <ruta>
+```
+
+El archivo lleva el SOUL.md, el MEMORY.md, los permisos que el dev dio (con sus palabras) y el pedido: "guardá estos archivos en tu home, conservá la primera línea de tu SOUL.md y respondé cuando esté".
+
+5. Escribí tu propio SOUL.md y MEMORY.md como coordinador.
+6. Esperá las respuestas. No hagas polling: cada respuesta te despierta.
+
+## Paso 5: prueba
+
+Acordá con el dev una tarea chica en un **repo de prueba**. Recorré el ciclo completo:
+
+mapa → spec → implementación → verificación → merge o PR listo
+
+Seguí las reglas comunes como si fuera trabajo real. Al final reportá:
+
+- qué pasó en cada etapa (quién, qué, resultado);
+- tokens reales si los tenés; si no, "n/d" (no estimes);
+- qué conviene ajustar y en qué archivo de qué bot.
+
+Aplicá los ajustes solo con el OK del dev.
+
+## Errores comunes
+
+| Error | Qué hacer |
+|---|---|
+| Hacer varias preguntas juntas | Una por mensaje |
+| Saltear verificar porque el cambio es chico | Los 4 roles existen siempre |
+| Dar permisos "de paso" | Solo los que el dev dio |
+| Poner estado en un item esperando que avise | No avisa: mandá un mensaje |
+| Usar flags de memoria | Revisá `--help` del comando |
