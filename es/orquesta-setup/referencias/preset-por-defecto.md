@@ -20,7 +20,7 @@ Para probar la propuesta sin decidir nada más. Los modelos salen de `modelos-po
 | Repo sin tests | preguntar al dev |
 | Contexto | `CONTEXT.md` por repo, máximo 40 líneas; lo crea el lector con su primer mapa |
 | Registro | log por proyecto y `docs/metrics.md` activados |
-| Workers | Sonnet, con plugins pesados apagados |
+| Workers | Sonnet; apagar plugins pesados es opcional |
 
 El merge lo hace el coordinador y solo en repos donde el dev dio ese permiso.
 

@@ -33,6 +33,8 @@ Una de tres palabras en la primera línea:
 
 Excepción sin veredicto, solo con OK del dev: commits directos de `docs/map-*.md` (lector), `docs/log.md` y `docs/metrics.md` (coordinador).
 
+El PR de `CONTEXT.md`, o de mapas sin OK permanente, sí pasa por el verificador (revisión corta) antes de que lo mergee el coordinador.
+
 Solo en repos donde el dev dio permiso de merge. Si el dev eligió otra autonomía, manda la suya.
 
 ## Escalado
@@ -47,7 +49,7 @@ El estado vive en los items (`orca bot item add`, `comment`, `done`; ver `--help
 
 ## Log por proyecto
 
-Un archivo `docs/log.md` por proyecto, una línea por tarea cerrada: fecha, tarea, quién implementó, veredicto, PR. Lo escribe el coordinador en un commit de docs al cerrar cada fase.
+Un archivo `docs/log.md` por proyecto, una línea por tarea cerrada: fecha, tarea, quién implementó, veredicto, PR. Lo escribe el coordinador en un commit de docs al cerrar cada fase o cada tarea suelta, incluida la prueba del setup (paso 5).
 
 ## Métricas (si están activadas)
 
@@ -56,9 +58,11 @@ Un archivo `docs/log.md` por proyecto, una línea por tarea cerrada: fecha, tare
 | fecha | proyecto | tarea | bot | modelo | entrada | escritura caché | lectura caché | salida | meta | cumplió |
 |---|---|---|---|---|---|---|---|---|---|---|
 
-El implementador y el verificador reportan sus tokens; el coordinador escribe las filas en el mismo commit de docs que el log.
+Todos los bots reportan sus tokens en cada respuesta, coordinador incluido; el coordinador escribe las filas (una por tarea y bot) en el mismo commit de docs que el log.
 
-Solo números reales. Lo que no se sabe va como "n/d". Un script para medirlos es opcional, para cuando lo tengas.
+Cómo sacarlos: Claude Code guarda el campo `usage` en `~/.claude/projects/<carpeta>/*.jsonl`: `input_tokens` (entrada), `cache_creation_input_tokens` (escritura caché), `cache_read_input_tokens` (lectura caché) y `output_tokens` (salida). Sumá los de la tarea, contando una sola vez cada id de mensaje (puede repetirse en varias líneas). Otros agentes usan su propia estadística, y si no tienen, "n/d".
+
+Solo números reales, sin estimar. Lo que no se sabe va como "n/d". Un script para medirlos es opcional, para cuando lo tengas.
 
 ## CONTEXT.md por repo
 
@@ -66,7 +70,7 @@ Máximo 40 líneas: qué es el proyecto, cómo se corre y se testea, estructura 
 
 ## Workers
 
-Con los plugins pesados apagados: cargan contexto en cada sesión y suben el costo. Se apagan por repo en `.claude/settings.json` (con permiso del dev y commiteado, para que llegue a los worktrees nuevos):
+Apagar plugins es opcional: se le propone al dev. "Pesados" son los que cargan mucho contexto al iniciar cada sesión y suben el costo; el dev decide cuáles. Es config: el coordinador abre un PR con `.claude/settings.json` y lo mergea el dev (así llega a los worktrees nuevos). Avisale que también afecta a las personas que usen Claude Code en ese repo.
 
 ```json
 { "enabledPlugins": { "<plugin>@<marketplace>": false } }

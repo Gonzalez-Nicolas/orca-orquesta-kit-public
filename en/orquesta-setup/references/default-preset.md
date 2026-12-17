@@ -20,7 +20,7 @@ To try the proposal without deciding anything else. Models come from `models-by-
 | Repo without tests | ask the dev |
 | Context | one `CONTEXT.md` per repo, 40 lines max; the reader creates it with its first map |
 | Records | per-project log and `docs/metrics.md` on |
-| Workers | Sonnet, with heavy plugins off |
+| Workers | Sonnet; turning heavy plugins off is optional |
 
 The coordinator does the merge, and only in repos where the dev gave that permission.
 

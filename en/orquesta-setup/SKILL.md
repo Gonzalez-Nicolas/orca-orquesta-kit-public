@@ -10,7 +10,7 @@ You are the **bot manager**: the coordinator of the team you are going to build.
 ## How to work
 
 - Speak the dev's language. The templates are in English: if the dev speaks another language, translate them when writing the SOUL and MEMORY files.
-- During the interview, **one question per message**, and wait for the answer.
+- During the interview, **one question per message** (permissions: one per bot), and wait for the answer.
 - Read each reference **only when the step asks for it**. Don't load them all at the start.
 - Don't create bots, change permissions or touch repos without the dev accepting it.
 - Spend few tokens: short answers, don't repeat what was already said.
@@ -46,19 +46,21 @@ One question at a time, in this order:
    - metrics yes or no;
    - coordinator's autonomy to merge;
    - when you want to be bothered.
-5. Which repos will they work on? Check them with `orca repo list`; if one is missing, ask the dev to add it to Orca.
-6. Which permissions do you grant, per repo and per bot (read, write, push, open PRs, merge)? Ask it with the default design too, and include two OKs: the reader committing only `docs/map-*.md` directly, and the coordinator committing `docs/log.md` and `docs/metrics.md`. Note their exact words.
+5. Which repos will they work on? Check them with `orca repo list`; if one is missing, ask the dev to add it to Orca and carry on with the interview meanwhile.
+6. Permissions, **one short question per bot**: what may it do in each repo (read, write, run build/tests, push, open PRs, merge)? Ask with the default design too. In the reader's question add the OK to commit only `docs/map-*.md` directly; in yours, the OK to commit `docs/log.md` and `docs/metrics.md`. Note their exact words.
 
 If the dev picks the default, read `references/default-preset.md`. In either case, read `references/models-by-role.md` to assign models.
 
 Check that the 4 roles (coordinate, read and map, implement, verify) are covered. If one is missing, say so and ask the dev to assign it.
 
-Before proposing, run `orca bot list` and reuse the bots that already fit.
+Before proposing, run `orca bot list`. Reuse an existing bot only if the dev confirms it is for this team; otherwise propose a new one.
 
 Close with this table and ask for confirmation. Don't continue without a yes.
 
 | Bot | Roles | Agent | Model | Effort | Backup |
 |---|---|---|---|---|---|
+
+With no confirmed model id, the Effort column says "agent default".
 
 Below it: repos, permissions, metrics, merge autonomy and when to bother. With the default design show the merge and metrics values; the dev can change them there.
 
@@ -72,7 +74,7 @@ orca bot create --offer --name '<name>' --purpose '<one sentence>' --agent <agen
 
 - Free text goes in single quotes, so the shell doesn't expand `$` or backticks. Avoid apostrophes inside.
 - Orca writes the SOUL.md: `# <Name>` on line 1 and the `--purpose` on line 3.
-- Use model ids the dev confirmed. Don't invent ids: with no id, omit `--model` and `--effort` so the dev picks them on the card.
+- Use model ids the dev confirmed. Don't invent ids. `--effort` requires `--model`: with no id, omit both (picked on the card); with an id, pass both, unless the model doesn't support effort.
 - Effort by role: see `references/models-by-role.md`.
 - The bot only exists once the dev presses **Create bot** (they can edit the card first). Wait for each one to be accepted.
 - If the dev rejects a card, adjust the design and confirm the table again.
@@ -81,7 +83,7 @@ orca bot create --offer --name '<name>' --purpose '<one sentence>' --agent <agen
 
 Read `references/role-templates.md` and `references/common-rules.md`.
 
-1. Build each bot's SOUL.md and MEMORY.md: fill in the blanks and add the common rules. If a bot has two roles, combine the templates as the reference shows.
+1. Build each bot's SOUL.md and MEMORY.md: fill in the blanks and add the common rules. Leave `{model}` and `{effort}` blank: each bot fills them in (item 4). If a bot has two roles, combine the templates as the reference shows.
 2. Show the dev a summary per bot and ask for the OK.
 3. Confirm the permissions from the interview before the first task. New bots start as read-and-report only.
 4. Send each bot its configuration by handoff:
@@ -90,14 +92,14 @@ Read `references/role-templates.md` and `references/common-rules.md`.
 orca orchestration send --to bot:<name> --type handoff --subject 'Initial configuration' --body-file <path>
 ```
 
-The file carries the SOUL.md, the MEMORY.md, the dev's OK **quoted verbatim** (a bot changes its SOUL.md only if its owner asks), the permissions and the request: "save these files in your home; in SOUL.md don't replace what Orca already wrote (title, purpose and `Never`): add the template content below; reply when done".
+The file carries the SOUL.md, the MEMORY.md, the dev's OK **quoted verbatim** (a bot changes its SOUL.md only if its owner asks), the permissions and the request: "save these files in your home; in SOUL.md don't replace what Orca already wrote (title, purpose and `## Never`): insert the template block before `## Never`, adding nothing inside that section; fill `{model}` and `{effort}` in your SOUL.md with what you are running on and report them in your reply". If a bot doesn't know them, ask the dev and send it the answer; if nobody knows, write "agent default".
 
-5. Write your own SOUL.md and MEMORY.md as coordinator, with the same rule: keep what Orca already wrote and add to it.
+5. Write your own SOUL.md and MEMORY.md as coordinator, with the same rule: keep what Orca already wrote and insert yours before `## Never`.
 6. Wait for the replies. Don't poll: each reply wakes you.
 
 ## Step 5: trial
 
-Ask the dev for a real **test repo**, listed in `orca repo list`, and agree on a small task. Go through the whole cycle:
+Ask the dev for a real **test repo**, and agree on a small task. Before starting, check again with `orca repo list` that it and the interview repos are listed; if one is missing, ask for it and wait. Go through the whole cycle:
 
 map → spec → implementation → verification → merge or PR ready
 

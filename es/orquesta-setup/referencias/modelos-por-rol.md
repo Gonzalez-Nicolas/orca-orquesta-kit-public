@@ -20,6 +20,8 @@ El verificador pasa a un modelo superior (Sonnet) si falla o aprueba mal dos vec
 
 En Claude los valores son `low`, `medium`, `high`, `xhigh` y `max`. Otros agentes pueden usar otros: confirmalo en la tarjeta.
 
+No todos los modelos soportan effort (por ejemplo, Haiku anterior a 5.5); si no lo soporta, se omite.
+
 ## Solo Claude Code
 
 Avisale al dev que el ahorro es menor: viene del nivel de modelo y de la lista cerrada, no de usar gratis en lugar de pago.
@@ -35,5 +37,6 @@ Si un proveedor gratis o barato se queda sin cuota, un bot alterno cubre ese rol
 ## Al armar la tarjeta
 
 - `--agent` es el agente que corre el bot; `--model` y `--effort`, el modelo y su nivel de razonamiento.
+- `--effort` requiere `--model`: sin id confirmado se omiten los dos (en la tarjeta y en `worker-start`) y el effort queda "por defecto del agente"; con id, van los dos si el modelo soporta effort.
 - Usá solo agentes e ids que el dev tenga configurados. Confirmá cada id con el dev o dejá que lo elija en la tarjeta, y anotá el que quedó.
 - Si un proveedor requiere instalación o cuenta, indicá qué falta; la hace el dev.

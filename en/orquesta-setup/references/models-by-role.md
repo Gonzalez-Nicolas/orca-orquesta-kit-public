@@ -20,6 +20,8 @@ The verifier moves to a higher model (Sonnet) if it fails or wrongly approves tw
 
 On Claude the values are `low`, `medium`, `high`, `xhigh` and `max`. Other agents may use others: confirm on the card.
 
+Not every model supports effort (for example, Haiku before 5.5); if it doesn't, omit it.
+
 ## Claude Code only
 
 Warn the dev that savings are smaller: they come from the model tier and the closed list, not from using free instead of paid.
@@ -35,5 +37,6 @@ If a free or cheap provider runs out of quota, an alternate bot covers that role
 ## When building the card
 
 - `--agent` is the agent that runs the bot; `--model` and `--effort`, the model and its reasoning level.
+- `--effort` requires `--model`: with no confirmed id omit both (on the card and in `worker-start`) and effort stays "agent default"; with an id, pass both if the model supports effort.
 - Use only agents and ids the dev has configured. Confirm each id with the dev or let them pick it on the card, and note the one chosen.
 - If a provider needs installation or an account, say what's missing; the dev does it.
