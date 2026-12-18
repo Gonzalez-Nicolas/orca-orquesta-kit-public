@@ -53,4 +53,14 @@ Nada se crea ni cambia permisos sin que lo aceptes.
 | [modelos-por-rol.md](es/orquesta-setup/referencias/modelos-por-rol.md) | Qué modelo poner en cada rol |
 | [reglas-comunes.md](es/orquesta-setup/referencias/reglas-comunes.md) | Spec, veredicto, merge, escalado, logs |
 | [equipo-referencia.md](ejemplos/equipo-referencia.md) | Ejemplo de equipo armado |
-| [metrics.md](docs/metrics.md) | Plantilla para medir tokens |
+| [metrics.md](docs/metrics.md) | Tokens medidos al armar el kit |
+
+## Condiciones de uso
+
+- El kit se ofrece bajo [licencia MIT](LICENSE), "tal cual", sin garantías ni soporte comprometido.
+- Los bots ejecutan comandos y, si les das permiso, escriben, pushean y mergean en tus repos. Sos responsable de los permisos que das, de revisar los cambios y de tener copias de tu trabajo.
+- Los costos, cuotas y consumo de tokens de tus proveedores corren por tu cuenta. Las cifras de ahorro de este repo son aproximadas y no están garantizadas.
+- Lo que los bots lean se envía a los proveedores de modelos que configures. No uses el kit con datos personales, secretos o código de terceros sin autorización, y revisá las condiciones de cada proveedor (los planes gratis pueden usar tus datos para entrenar).
+- Proyecto independiente, sin afiliación ni respaldo de Orca, Anthropic, Google u otros proveedores. Sus nombres y marcas son de sus dueños.
+
+Para reportar problemas de seguridad: [SECURITY.md](SECURITY.md).
