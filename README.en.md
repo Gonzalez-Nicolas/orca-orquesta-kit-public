@@ -16,6 +16,25 @@ _Versión en español: [README.md](README.md)_
 
 More detail in [mechanics.md](en/orquesta-setup/references/mechanics.md).
 
+## Orchestrate or use a single model?
+
+The alternative is a single session of a model that can launch its own subagents (for example, Claude Code). For most one-off tasks, start there: orchestrating adds a fixed cost, because each bot and each worker starts its own session, reads its context and exchanges messages.
+
+| A single model with subagents fits better | Orchestrating fits better |
+|---|---|
+| Small or one-off task: a fix, a text, a script | Multi-phase project with many similar tasks |
+| Everything fits in one session | The work takes days and its state has to live outside the chat |
+| You have a single provider or a single quota | You have free or cheap models that can read and verify |
+| You're still exploring what you want, with a lot of back and forth | Tasks can be written as closed specs |
+| You can review every change yourself | You want a different bot from the one that wrote it to verify |
+
+Rules of thumb:
+
+- If writing and checking the spec costs more than making the change, don't orchestrate.
+- If the explorer and the verifier are paid models too, much of the saving disappears. The same happens when the free ones run out of quota.
+- You can combine them: orchestrate the project and make minimal changes in a single session.
+- These are usage recommendations, not the result of a measured comparison. To decide with data, do the same task both ways and add up the tokens of every session, including coordinator and verifier, in [metrics.md](docs/metrics.md).
+
 ## Install in 2 steps
 
 Requirements: Orca installed, Claude Code available and knowing how to create a bot. The kit doesn't install Orca or providers, and doesn't connect GitHub or Slack for you.
