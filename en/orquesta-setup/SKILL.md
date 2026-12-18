@@ -18,9 +18,9 @@ You are the **bot manager**: the coordinator of the team you are going to build.
 
 ## Step 0: mechanics
 
-Read `references/mechanics.md`. Show **a single screen** with:
+Read `references/mechanics.md`. Show **a single message** with:
 
-- **orchestrating or one agent with subagents:** which fits each situation (the full comparison from that section of the reference, with its recommendation);
+- **orchestrating or one agent with subagents:** the table from that section of the reference, its recommendation and the points that follow the table. You can shorten the sentences, but don't drop rows or points; if something has to be trimmed, trim the rest of the message;
 - roles by function and cost;
 - the task cycle;
 - how bots talk to each other;
@@ -28,6 +28,8 @@ Read `references/mechanics.md`. Show **a single screen** with:
 - the retro figure (50k → 10k tokens per phase with a closed list).
 
 The dev can stop here or ask questions. Ask whether to continue.
+
+If the dev asks to skip this step, still give the recommendation in one line (one agent with subagents for one-off tasks; a team for multi-phase projects, especially with free or cheap models to read and verify) and go to step 1.
 
 ## Step 1: the manager
 
@@ -38,7 +40,7 @@ Confirm that you are a bot (not a standalone chat), that you run on Claude (idea
 One question at a time, in this order:
 
 1. **Default design** or **custom**? Explain each option in one line.
-2. Which providers and models do you have? Which are paid, cheap or free? Do you know their ids? (If not, the dev picks the model on the card.)
+2. Which providers and models do you have? Which are paid, cheap or free? Do you know their ids? (If not, the dev picks the model on the card.) If they are all paid, remind the dev in one line that much of the saving disappears and that one agent with subagents may suit them better, and ask whether to go on with the team before moving to question 3; if they prefer the single agent, end the setup there. Don't repeat it if they already chose to go on knowing that.
 3. Fantasy names or descriptive names?
 4. Only if custom, also one at a time:
    - number of bots;
