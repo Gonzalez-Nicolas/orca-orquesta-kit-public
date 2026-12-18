@@ -1,66 +1,81 @@
 # orca-orquesta-kit
 
-Kit para armar en Orca un equipo de bots que trabaja orquestado. Le pasás el kit a un bot Claude y ese bot te entrevista, propone los demás bots, los configura y corre una tarea de prueba. Se adapta a tus modelos, tus cuotas y tus preferencias.
+Este kit te ayuda a armar en Orca un equipo de bots que trabajan coordinados en tus proyectos de código.
 
-También sirve para entender el sistema aunque no lo instales.
+Empiezas creando un solo bot con Claude y le entregas el kit. Ese bot te hace algunas preguntas, te propone qué otros bots crear, los configura y hace una tarea de prueba contigo. El equipo se ajusta a los modelos que tengas, a tus cuotas y a tu forma de trabajar.
+
+Aunque no lo instales, te puede servir para entender cómo organizar un equipo así.
 
 _English version: [README.en.md](README.en.md)_
 
-## La mecánica en breve
+## Cómo funciona
 
-- **Coordinar**, **leer y mapear**, **implementar** (workers) y **verificar**. Un bot puede cubrir más de uno; el implementador es opcional, solo para fases con workers en paralelo.
-- Lo caro solo escribe y decide; lo barato lee y verifica.
-- Cada worker recibe una lista cerrada de archivos y una meta de tokens.
-- El estado vive en los items de Orca y los bots se hablan por mensajes directos.
-- Los permisos por repo se dan al inicio.
+El trabajo se reparte en cuatro roles:
 
-Más detalle en [mecanica.md](es/orquesta-setup/referencias/mecanica.md).
+| Rol | Qué hace |
+|---|---|
+| **Coordinar** | Habla contigo, redacta las instrucciones de cada tarea y toma las decisiones |
+| **Leer y mapear** | Explora el repositorio y resume dónde está cada cosa |
+| **Implementar** | Escribe el código. Lo hacen los *workers*, agentes que se abren para una tarea concreta |
+| **Verificar** | Revisa el resultado y dice si está aprobado |
+
+Un mismo bot puede cubrir más de un rol. Además, puedes sumar un bot implementador, que solo hace falta cuando hay varios workers trabajando al mismo tiempo.
+
+Estas son las ideas principales:
+
+- **Ahorrar en lo caro.** El modelo más costoso solo redacta y decide. Los más baratos leen y revisan.
+- **Tareas bien acotadas.** Cada worker recibe la lista exacta de archivos que puede tocar y un objetivo de consumo de tokens.
+- **Nada se pierde en el chat.** El estado de cada tarea queda guardado en los items de Orca, y los bots se comunican con mensajes directos.
+- **Tú das los permisos.** Al comienzo defines qué puede hacer cada bot en cada repositorio.
+
+Para ver el detalle, lee [cómo funciona el equipo](es/orquesta-setup/referencias/mecanica.md).
 
 ## ¿Orquestador o un agente con subagentes?
 
-La alternativa a este equipo es una sola sesión de un agente que lanza sus propios subagentes (por ejemplo, Claude Code). Para la mayoría de las tareas sueltas, empezá por ahí: orquestar suma un costo fijo, porque cada bot y cada worker arranca su sesión, lee su contexto e intercambia mensajes.
+No siempre hace falta un equipo. La otra opción es abrir una sola sesión con un agente capaz de crear sus propios subagentes, como Claude Code. Para la mayoría de las tareas puntuales conviene empezar por ahí, porque orquestar tiene un costo fijo: cada bot y cada worker abre su propia sesión, lee su contexto y se envía mensajes con los demás.
 
-| Situación | Un agente con subagentes | Orquestador |
+| Si miras... | Usa un agente con subagentes cuando... | Usa el orquestador cuando... |
 |---|---|---|
-| Tamaño | Tarea chica o suelta: un fix, un texto, un script | Proyecto de varias fases, con muchas tareas parecidas |
-| Duración | Todo entra en una sesión | Dura días y el estado tiene que quedar fuera del chat |
-| Modelos | Un solo proveedor o una sola cuota | Hay modelos gratis o baratos para leer y verificar |
-| Claridad | Todavía explorás qué querés | Las tareas se pueden escribir como specs cerradas |
-| Revisión | Podés revisar vos cada cambio | Querés que verifique un bot distinto del que escribió |
+| El tamaño | Es una tarea pequeña o aislada: un arreglo, un texto, un script | Es un proyecto de varias fases, con muchas tareas parecidas |
+| La duración | Todo se resuelve en una sesión | El trabajo dura días y el avance tiene que quedar guardado fuera del chat |
+| Los modelos | Tienes un solo proveedor o una sola cuota | Tienes modelos gratis o baratos que pueden leer y revisar |
+| La claridad | Todavía estás explorando qué quieres | Puedes describir cada tarea con instrucciones precisas y cerradas |
+| La revisión | Puedes revisar tú cada cambio | Quieres que revise un bot distinto del que escribió el código |
 
-- Si escribir la spec y verificarla cuesta más que hacer el cambio, no orquestes.
-- Si el explorador y el verificador también son pagos, gran parte del ahorro desaparece. Lo mismo si los gratis se quedan sin cuota.
-- Se pueden combinar: orquestá el proyecto y resolvé los cambios mínimos en una sola sesión.
-- Son recomendaciones de uso, no el resultado de una comparación medida. Para decidir con datos, hacé la misma tarea de las dos formas y sumá los tokens de todas las sesiones, incluidos coordinador y verificador. Podés anotarlos en [metrics.md](docs/metrics.md).
+- Si redactar las instrucciones de una tarea y revisar el resultado cuesta más que hacer el cambio, no orquestes.
+- Si los bots que leen y revisan también usan modelos de pago, se pierde buena parte del ahorro. Lo mismo ocurre cuando a los gratuitos se les acaba la cuota.
+- Puedes combinar las dos formas: orquestar el proyecto y resolver los cambios mínimos en una sola sesión.
+- Son recomendaciones de uso, no el resultado de una comparación medida. Si quieres decidir con datos, haz la misma tarea de las dos formas y suma los tokens de todas las sesiones, incluidas las del coordinador y el verificador. Puedes anotarlos en [metrics.md](docs/metrics.md).
 
-## Instalación en 2 pasos
+## Instalación
 
-Requisitos: Orca instalado, Claude Code disponible y saber crear un bot. El kit no instala Orca ni proveedores, y no conecta GitHub ni Slack por vos.
+Antes de empezar necesitas tener Orca instalado, acceso a Claude Code y saber crear un bot. El kit no instala Orca ni configura proveedores de modelos, y tampoco conecta GitHub o Slack por ti.
 
-1. Creá a mano un bot manager con agente Claude (idealmente Opus). Va a ser tu coordinador.
-2. Copiá la carpeta `es/orquesta-setup/` a `<home del bot>/skills/orquesta-setup/` y pedile: **"usá el skill orquesta-setup"**.
+1. Crea un bot en Orca que use Claude (idealmente Opus). Será el coordinador de tu equipo.
+2. Copia la carpeta `es/orquesta-setup/` dentro de la carpeta personal del bot, en `skills/orquesta-setup/`.
+3. Escríbele: **"usa el skill orquesta-setup"**.
 
-Nada se crea ni cambia permisos sin que lo aceptes.
+A partir de ahí el bot te guía paso a paso. No crea bots ni cambia permisos sin que tú lo aceptes.
 
-## Contenido
+## Qué incluye
 
-| Archivo | Para qué |
+| Archivo | Para qué sirve |
 |---|---|
-| [SKILL.md](es/orquesta-setup/SKILL.md) | Recorrido guiado y entrevista |
+| [SKILL.md](es/orquesta-setup/SKILL.md) | La guía que sigue el bot, con las preguntas que te hace |
 | [mecanica.md](es/orquesta-setup/referencias/mecanica.md) | Cómo funciona el equipo |
-| [plantillas-roles.md](es/orquesta-setup/referencias/plantillas-roles.md) | SOUL.md y MEMORY.md por rol |
-| [preset-por-defecto.md](es/orquesta-setup/referencias/preset-por-defecto.md) | Diseño listo para probar |
-| [modelos-por-rol.md](es/orquesta-setup/referencias/modelos-por-rol.md) | Qué modelo poner en cada rol |
-| [reglas-comunes.md](es/orquesta-setup/referencias/reglas-comunes.md) | Spec, veredicto, merge, escalado, logs |
-| [equipo-referencia.md](ejemplos/equipo-referencia.md) | Ejemplo de equipo armado |
-| [metrics.md](docs/metrics.md) | Tokens medidos al armar el kit |
+| [plantillas-roles.md](es/orquesta-setup/referencias/plantillas-roles.md) | La configuración de cada rol (SOUL.md y MEMORY.md) |
+| [preset-por-defecto.md](es/orquesta-setup/referencias/preset-por-defecto.md) | Un diseño ya armado, para probar rápido |
+| [modelos-por-rol.md](es/orquesta-setup/referencias/modelos-por-rol.md) | Qué modelo conviene en cada rol |
+| [reglas-comunes.md](es/orquesta-setup/referencias/reglas-comunes.md) | Las reglas que comparten todos: tareas, revisiones, merges y registros |
+| [equipo-referencia.md](ejemplos/equipo-referencia.md) | Un ejemplo de equipo ya armado |
+| [metrics.md](docs/metrics.md) | Los tokens que se consumieron al construir este kit |
 
 ## Condiciones de uso
 
-- El kit se ofrece bajo [licencia MIT](LICENSE), "tal cual", sin garantías ni soporte comprometido.
-- Los bots ejecutan comandos y, si les das permiso, escriben, pushean y mergean en tus repos. Sos responsable de los permisos que das, de revisar los cambios y de tener copias de tu trabajo.
-- Los costos, cuotas y consumo de tokens de tus proveedores corren por tu cuenta. Las cifras de ahorro de este repo son aproximadas y no están garantizadas.
-- Lo que los bots lean se envía a los proveedores de modelos que configures. No uses el kit con datos personales, secretos o código de terceros sin autorización, y revisá las condiciones de cada proveedor (los planes gratis pueden usar tus datos para entrenar).
-- Proyecto independiente, sin afiliación ni respaldo de Orca, Anthropic, Google u otros proveedores. Sus nombres y marcas son de sus dueños.
+- El kit se distribuye con [licencia MIT](LICENSE). Se entrega tal cual, sin garantías ni compromiso de soporte.
+- Los bots ejecutan comandos y, si se lo permites, escriben, suben y fusionan cambios en tus repositorios. Eres responsable de los permisos que das, de revisar los cambios y de tener copias de tu trabajo.
+- Los costos, las cuotas y el consumo de tokens de tus proveedores corren por tu cuenta. Las cifras de ahorro que aparecen aquí son aproximadas y no están garantizadas.
+- Todo lo que los bots lean se envía a los proveedores de modelos que configures. No uses el kit con datos personales, secretos o código de terceros sin autorización, y revisa las condiciones de cada proveedor, porque los planes gratuitos pueden usar tus datos para entrenar sus modelos.
+- Es un proyecto independiente, sin relación ni respaldo de Orca, Anthropic, Google u otros proveedores. Sus nombres y marcas pertenecen a sus dueños.
 
-Para reportar problemas de seguridad: [SECURITY.md](SECURITY.md).
+Si encuentras un problema de seguridad, revisa [SECURITY.md](SECURITY.md) para saber cómo reportarlo.
