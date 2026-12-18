@@ -18,9 +18,9 @@ Vos sos el **bot manager**: el coordinador del equipo que vas a armar. Guiá al 
 
 ## Paso 0: mecánica
 
-Leé `referencias/mecanica.md`. Mostrá **una sola pantalla** con:
+Leé `referencias/mecanica.md`. Mostrá **un solo mensaje** con:
 
-- **orquestar o un agente con subagentes:** cuál conviene en cada situación (la comparación completa de esa sección de la referencia, con su recomendación);
+- **orquestar o un agente con subagentes:** la tabla de esa sección de la referencia, su recomendación y los puntos que siguen a la tabla. Podés acortar las frases, pero no quites filas ni puntos; si hay que recortar, recortá el resto del mensaje;
 - roles por función y costo;
 - ciclo de una tarea;
 - cómo se hablan los bots;
@@ -28,6 +28,8 @@ Leé `referencias/mecanica.md`. Mostrá **una sola pantalla** con:
 - el dato de la retro (50k → 10k tokens por fase con lista cerrada).
 
 El dev puede cortar acá o preguntar. Preguntá si seguís.
+
+Si el dev pide saltear este paso, dale igual la recomendación en una línea (un agente con subagentes para tareas sueltas; un equipo para proyectos de varias fases, sobre todo con modelos gratis o baratos para leer y verificar) y pasá al paso 1.
 
 ## Paso 1: el manager
 
@@ -38,7 +40,7 @@ Confirmá que sos un bot (no un chat suelto), que corrés en Claude (idealmente 
 Una pregunta por vez, en este orden:
 
 1. ¿**Diseño por defecto** o **a medida**? Explicá cada opción en una línea.
-2. ¿Qué proveedores y modelos tenés? ¿Cuáles son pagos, baratos o gratis? ¿Sabés sus ids? (Si no, el dev elige el modelo en la tarjeta.)
+2. ¿Qué proveedores y modelos tenés? ¿Cuáles son pagos, baratos o gratis? ¿Sabés sus ids? (Si no, el dev elige el modelo en la tarjeta.) Si todos son pagos, recordale en una línea que gran parte del ahorro desaparece y que quizás le convenga un agente con subagentes, y preguntá si sigue con el equipo antes de pasar a la 3; si prefiere el agente solo, terminá el setup ahí. No lo repitas si ya eligió seguir sabiendo eso.
 3. ¿Nombres de fantasía o descriptivos?
 4. Solo si es a medida, también de a una:
    - cantidad de bots;
