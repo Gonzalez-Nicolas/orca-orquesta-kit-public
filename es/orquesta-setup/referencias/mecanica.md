@@ -2,20 +2,20 @@
 
 ## ¿Orquestador o un agente con subagentes?
 
-La alternativa a este equipo es una sola sesión de un agente que lanza sus propios subagentes (por ejemplo, Claude Code). Para la mayoría de las tareas sueltas, empezá por ahí: orquestar suma un costo fijo, porque cada bot y cada worker arranca su sesión, lee su contexto e intercambia mensajes.
+No siempre hace falta un equipo. La otra opción es abrir una sola sesión con un agente capaz de crear sus propios subagentes, como Claude Code. Para la mayoría de las tareas puntuales conviene empezar por ahí, porque orquestar tiene un costo fijo: cada bot y cada worker abre su propia sesión, lee su contexto y se envía mensajes con los demás.
 
-| Situación | Un agente con subagentes | Orquestador |
+| Si miras... | Usa un agente con subagentes cuando... | Usa el orquestador cuando... |
 |---|---|---|
-| Tamaño | Tarea chica o suelta: un fix, un texto, un script | Proyecto de varias fases, con muchas tareas parecidas |
-| Duración | Todo entra en una sesión | Dura días y el estado tiene que quedar fuera del chat |
-| Modelos | Un solo proveedor o una sola cuota | Hay modelos gratis o baratos para leer y verificar |
-| Claridad | Todavía explorás qué querés | Las tareas se pueden escribir como specs cerradas |
-| Revisión | Podés revisar vos cada cambio | Querés que verifique un bot distinto del que escribió |
+| El tamaño | Es una tarea pequeña o aislada: un arreglo, un texto, un script | Es un proyecto de varias fases, con muchas tareas parecidas |
+| La duración | Todo se resuelve en una sesión | El trabajo dura días y el avance tiene que quedar guardado fuera del chat |
+| Los modelos | Tienes un solo proveedor o una sola cuota | Tienes modelos gratis o baratos que pueden leer y revisar |
+| La claridad | Todavía estás explorando qué quieres | Puedes describir cada tarea con instrucciones precisas y cerradas |
+| La revisión | Puedes revisar tú cada cambio | Quieres que revise un bot distinto del que escribió el código |
 
-- Si escribir la spec y verificarla cuesta más que hacer el cambio, no orquestes.
-- Si el explorador y el verificador también son pagos, gran parte del ahorro desaparece. Lo mismo si los gratis se quedan sin cuota.
-- Se pueden combinar: orquestá el proyecto y resolvé los cambios mínimos en una sola sesión.
-- Son recomendaciones de uso, no el resultado de una comparación medida. Para decidir con datos, hacé la misma tarea de las dos formas y sumá los tokens de todas las sesiones, incluidos coordinador y verificador.
+- Si redactar las instrucciones de una tarea y revisar el resultado cuesta más que hacer el cambio, no orquestes.
+- Si los bots que leen y revisan también usan modelos de pago, se pierde buena parte del ahorro. Lo mismo ocurre cuando a los gratuitos se les acaba la cuota.
+- Puedes combinar las dos formas: orquestar el proyecto y resolver los cambios mínimos en una sola sesión.
+- Son recomendaciones de uso, no el resultado de una comparación medida. Si quieres decidir con datos, haz la misma tarea de las dos formas y suma los tokens de todas las sesiones, incluidas las del coordinador y el verificador.
 
 ## Lo fijo (no se toca)
 
