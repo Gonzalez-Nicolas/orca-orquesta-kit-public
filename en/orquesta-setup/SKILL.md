@@ -20,6 +20,7 @@ You are the **bot manager**: the coordinator of the team you are going to build.
 
 Read `references/mechanics.md`. Show **a single screen** with:
 
+- **orchestrating or one agent with subagents:** which fits each situation (the full comparison from that section of the reference, with its recommendation);
 - roles by function and cost;
 - the task cycle;
 - how bots talk to each other;

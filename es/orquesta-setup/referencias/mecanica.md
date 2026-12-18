@@ -1,5 +1,22 @@
 # Mecánica del equipo
 
+## ¿Orquestador o un agente con subagentes?
+
+La alternativa a este equipo es una sola sesión de un agente que lanza sus propios subagentes (por ejemplo, Claude Code). Para la mayoría de las tareas sueltas, empezá por ahí: orquestar suma un costo fijo, porque cada bot y cada worker arranca su sesión, lee su contexto e intercambia mensajes.
+
+| Situación | Un agente con subagentes | Orquestador |
+|---|---|---|
+| Tamaño | Tarea chica o suelta: un fix, un texto, un script | Proyecto de varias fases, con muchas tareas parecidas |
+| Duración | Todo entra en una sesión | Dura días y el estado tiene que quedar fuera del chat |
+| Modelos | Un solo proveedor o una sola cuota | Hay modelos gratis o baratos para leer y verificar |
+| Claridad | Todavía explorás qué querés | Las tareas se pueden escribir como specs cerradas |
+| Revisión | Podés revisar vos cada cambio | Querés que verifique un bot distinto del que escribió |
+
+- Si escribir la spec y verificarla cuesta más que hacer el cambio, no orquestes.
+- Si el explorador y el verificador también son pagos, gran parte del ahorro desaparece. Lo mismo si los gratis se quedan sin cuota.
+- Se pueden combinar: orquestá el proyecto y resolvé los cambios mínimos en una sola sesión.
+- Son recomendaciones de uso, no el resultado de una comparación medida. Para decidir con datos, hacé la misma tarea de las dos formas y sumá los tokens de todas las sesiones, incluidos coordinador y verificador.
+
 ## Lo fijo (no se toca)
 
 1. Hay que **coordinar, leer y mapear, implementar y verificar**; ningún paso se saltea y un bot puede cubrir varios. Implementan los workers: el bot implementador es opcional, solo para fases con workers en paralelo.

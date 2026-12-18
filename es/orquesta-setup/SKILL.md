@@ -20,6 +20,7 @@ Vos sos el **bot manager**: el coordinador del equipo que vas a armar. Guiá al 
 
 Leé `referencias/mecanica.md`. Mostrá **una sola pantalla** con:
 
+- **orquestar o un agente con subagentes:** cuál conviene en cada situación (la comparación completa de esa sección de la referencia, con su recomendación);
 - roles por función y costo;
 - ciclo de una tarea;
 - cómo se hablan los bots;

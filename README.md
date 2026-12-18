@@ -16,24 +16,22 @@ _English version: [README.en.md](README.en.md)_
 
 Más detalle en [mecanica.md](es/orquesta-setup/referencias/mecanica.md).
 
-## ¿Orquestar o usar un solo modelo?
+## ¿Orquestador o un agente con subagentes?
 
-La alternativa es una sola sesión de un modelo capaz de lanzar sus propios subagentes (por ejemplo, Claude Code). Para la mayoría de las tareas sueltas, empezá por ahí: orquestar suma un costo fijo, porque cada bot y cada worker arranca su sesión, lee su contexto e intercambia mensajes.
+La alternativa a este equipo es una sola sesión de un agente que lanza sus propios subagentes (por ejemplo, Claude Code). Para la mayoría de las tareas sueltas, empezá por ahí: orquestar suma un costo fijo, porque cada bot y cada worker arranca su sesión, lee su contexto e intercambia mensajes.
 
-| Te conviene un solo modelo con subagentes | Te conviene orquestar |
-|---|---|
-| Tarea chica o suelta: un fix, un texto, un script | Proyecto de varias fases, con muchas tareas parecidas |
-| Todo entra en una sesión | El trabajo dura días y el estado tiene que quedar fuera del chat |
-| Tenés un solo proveedor o una sola cuota | Tenés modelos gratis o baratos que pueden leer y verificar |
-| Todavía explorás qué querés, con muchas idas y vueltas | Las tareas se pueden escribir como specs cerradas |
-| Podés revisar vos cada cambio | Querés que verifique un bot distinto del que escribió |
-
-Reglas prácticas:
+| Situación | Un agente con subagentes | Orquestador |
+|---|---|---|
+| Tamaño | Tarea chica o suelta: un fix, un texto, un script | Proyecto de varias fases, con muchas tareas parecidas |
+| Duración | Todo entra en una sesión | Dura días y el estado tiene que quedar fuera del chat |
+| Modelos | Un solo proveedor o una sola cuota | Hay modelos gratis o baratos para leer y verificar |
+| Claridad | Todavía explorás qué querés | Las tareas se pueden escribir como specs cerradas |
+| Revisión | Podés revisar vos cada cambio | Querés que verifique un bot distinto del que escribió |
 
 - Si escribir la spec y verificarla cuesta más que hacer el cambio, no orquestes.
-- Si el explorador y el verificador también son modelos pagos, gran parte del ahorro desaparece. Lo mismo pasa cuando los gratis se quedan sin cuota.
+- Si el explorador y el verificador también son pagos, gran parte del ahorro desaparece. Lo mismo si los gratis se quedan sin cuota.
 - Se pueden combinar: orquestá el proyecto y resolvé los cambios mínimos en una sola sesión.
-- Son recomendaciones de uso, no el resultado de una comparación medida. Para decidir con datos, hacé la misma tarea de las dos formas y sumá los tokens de todas las sesiones, incluidos coordinador y verificador, en [metrics.md](docs/metrics.md).
+- Son recomendaciones de uso, no el resultado de una comparación medida. Para decidir con datos, hacé la misma tarea de las dos formas y sumá los tokens de todas las sesiones, incluidos coordinador y verificador. Podés anotarlos en [metrics.md](docs/metrics.md).
 
 ## Instalación en 2 pasos
 

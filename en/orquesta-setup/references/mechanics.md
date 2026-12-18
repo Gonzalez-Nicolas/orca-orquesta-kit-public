@@ -1,5 +1,22 @@
 # Team mechanics
 
+## Orchestrator or one agent with subagents?
+
+The alternative to this team is a single session of an agent that launches its own subagents (for example, Claude Code). For most one-off tasks, start there: orchestrating adds a fixed cost, because each bot and each worker starts its own session, reads its context and exchanges messages.
+
+| Situation | One agent with subagents | Orchestrator |
+|---|---|---|
+| Size | Small or one-off task: a fix, a text, a script | Multi-phase project with many similar tasks |
+| Duration | Everything fits in one session | Takes days and the state has to live outside the chat |
+| Models | A single provider or a single quota | Free or cheap models are available to read and verify |
+| Clarity | You're still exploring what you want | Tasks can be written as closed specs |
+| Review | You can review every change yourself | You want a different bot from the one that wrote it to verify |
+
+- If writing and checking the spec costs more than making the change, don't orchestrate.
+- If the explorer and the verifier are paid models too, much of the saving disappears. The same happens if the free ones run out of quota.
+- You can combine them: orchestrate the project and make minimal changes in a single session.
+- These are usage recommendations, not the result of a measured comparison. To decide with data, do the same task both ways and add up the tokens of every session, including coordinator and verifier.
+
 ## Fixed (don't change)
 
 1. **Coordinate, read and map, implement and verify** all have to happen; no step is skipped and one bot may cover several. Workers implement: the implementer bot is optional, only for phases with parallel workers.
