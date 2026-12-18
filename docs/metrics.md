@@ -22,3 +22,6 @@ Una fila por tarea y bot. Solo números reales; "n/d" si no se sabe.
 | 2026-12-17 | orca-orquesta-kit | todo | coordinador | opus | n/d | n/d | n/d | n/d | - | sin script |
 | 2026-12-17 | kit | F6 flujo v2 | worker | claude-sonnet-5-5 | 18 | 86154 | 620699 | 19552 | 100k | no cumplida: 105724 sin caché (medido antes del PR) |
 | 2026-12-17 | kit | F6 fix 1 | worker | claude-sonnet-5-5 | 12 | 41019 | 286523 | 4543 | 60k | cumplida: 45574 sin caché (medido antes del commit) |
+| 2026-12-17 | kit | F6b huecos de plantillas | worker | claude-sonnet-5-5 | 10 | 33316 | 199703 | 2838 | 35k | no cumplida: 36164 sin caché (medido antes del commit) |
+| 2026-12-17 | kit | F6b fix 1 | worker | claude-sonnet-5-5 | 6 | 28942 | 107612 | 1621 | 30k | no cumplida: 30569 sin caché (medido antes del commit) |
+| 2026-12-17 | kit | F6b fix 2 | worker | claude-sonnet-5-5 | 8 | 28629 | 150022 | 1692 | 30k | no cumplida: 30329 sin caché (medido antes del commit) |

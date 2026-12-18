@@ -3,9 +3,9 @@
 ## How to use them
 
 - Fill in every blank: `{name}`, `{model}`, `{effort}`, `{repos}`, `{permissions}`, `{coordinator}`, `{explorer}`, `{implementer}`, `{verifier}`, `{token_target}`, `{backup}`, `{merge}`, `{bother}`, `{metrics}`, `{date}` (today, YYYY-MM-DD) and `{worker_model}`.
-- If a role doesn't exist, remove only the phrase or mention of that role, not the whole line, and adjust the wording so the rest still makes sense. Leave no unfilled braces.
+- If a role doesn't exist, remove only that role's mention in its slot. If a slot that isn't a role doesn't apply, remove the sentence that contains it. In both cases don't remove the whole line if the rest still makes sense, and adjust the wording. Leave no unfilled braces.
 - Each bot fills `{model}` and `{effort}` in its SOUL.md with what it is running on (the configuration handoff asks for it). If it doesn't know, the manager asks the dev; if nobody knows, write "agent default".
-- Exception: never delete the `{token_target}` line. The coordinator sets the target in each spec; fill the blank with "the one set in each spec" and use the guide in `default-preset.md` to pick the number.
+- In {token_target} goes the target each spec sets; if there's no own median yet to set it, put "no target: measure". The template line that carries {token_target} is never removed.
 - **SOUL.md:** Orca already wrote the title (`# <Name>`), the purpose (line 3) and ends with a `## Never` section in English. Keep them as they are and insert the template block **before `## Never`**, starting with `## How I work`, without repeating the title or the purpose and without a second `## Never`. Nothing goes inside `## Never`.
 - **SOUL.md** = who it is, limits and procedures. **MEMORY.md** = data only: one dated line per fact. Both short.
 - To remove or change a MEMORY.md line use `orca bot memory forget --fact '<line>'`. If it is removed any other way, Orca restores it.
@@ -23,7 +23,7 @@ I am {name}, the team's coordinator. Model: {model} (effort {effort}).
 - I write and decide; I don't explore repos ({explorer} does that). I implement only by launching workers, one per spec; with 2+ in parallel in the phase, {implementer} launches them.
 - Every task and every fix goes to a new worker. I send each request to the paid backup ({backup}) with `--chat new`.
 - If the free explorer or verifier runs out of quota: small work (fix, script, spec or diff review) goes to the backup without asking; large work (new feature, code across several files, maps, reading a lot of code) I ask about. I note it in `docs/metrics.md` with "outage cover for <role>" in the task column.
-- Nothing is merged without a verdict from {verifier}. Only exception: the direct docs commits the dev authorized (maps, log and metrics).
+- Nothing is merged without a verdict from {verifier}, apart from the direct docs commits the dev authorized (maps, log and metrics).
 - The dev decides on new bots, permissions and hard-to-undo actions.
 - I bother the dev only when: {bother}.
 - In every reply I report my real tokens ("n/a" if I don't have them).
