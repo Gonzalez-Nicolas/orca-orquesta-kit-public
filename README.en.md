@@ -53,4 +53,14 @@ Nothing is created and no permissions change without your acceptance.
 | [models-by-role.md](en/orquesta-setup/references/models-by-role.md) | Which model to put in each role |
 | [common-rules.md](en/orquesta-setup/references/common-rules.md) | Spec, verdict, merge, escalation, logs |
 | [equipo-referencia.md](ejemplos/equipo-referencia.md) | Example of a built team (in Spanish) |
-| [metrics.md](docs/metrics.md) | Template to measure tokens (in Spanish) |
+| [metrics.md](docs/metrics.md) | Tokens measured while building the kit (in Spanish) |
+
+## Terms of use
+
+- The kit is offered under the [MIT License](LICENSE), "as is", with no warranty and no committed support.
+- Bots run commands and, if you allow it, write, push and merge in your repos. You are responsible for the permissions you grant, for reviewing the changes and for keeping backups of your work.
+- Your providers' costs, quotas and token usage are on you. The savings figures in this repo are approximate and not guaranteed.
+- What the bots read is sent to the model providers you configure. Don't use the kit with personal data, secrets or third-party code without authorization, and check each provider's terms (free plans may use your data for training).
+- Independent project, not affiliated with or endorsed by Orca, Anthropic, Google or other providers. Their names and trademarks belong to their owners.
+
+To report security problems: [SECURITY.md](SECURITY.md).

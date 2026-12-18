@@ -35,7 +35,7 @@ Antes de mandar una spec, el verificador la lee contra el `CONTEXT.md` del repo 
 
 ## Veredicto
 
-Una de tres palabras en la primera línea:
+Una de tres frases en la primera línea:
 
 - `APROBADO`
 - `APROBADO CON NOTAS` (se puede mergear; las notas quedan registradas)
