@@ -47,6 +47,8 @@ No siempre hace falta un equipo. La otra opción es abrir una sola sesión con u
 - Puedes combinar las dos formas: orquestar el proyecto y resolver los cambios mínimos en una sola sesión.
 - Son recomendaciones de uso, no el resultado de una comparación medida. Si quieres decidir con datos, haz la misma tarea de las dos formas y suma los tokens de todas las sesiones, incluidas las del coordinador y el verificador. Puedes anotarlos en [metrics.md](docs/metrics.md).
 
+En una prueba con la misma tarea, un equipo con un coordinador y un verificador gratuito gastó 182.573 tokens pagos y tardó 23 minutos. Otro, con dos coordinadores y un verificador pago, gastó 437.104 y tardó 43. Escribir el código costó casi lo mismo en los dos: la diferencia estuvo en coordinar y verificar. El equipo más caro entregó una versión final algo mejor, después de una ronda de correcciones. Es una sola tarea y los dos lados eran equipos, así que no dice si conviene orquestar o usar un solo modelo. Sí sugiere usar pocos coordinadores y un verificador gratuito cuando se pueda.
+
 ## Instalación
 
 Antes de empezar necesitas tener Orca instalado, acceso a Claude Code y saber crear un bot. El kit no instala Orca ni configura proveedores de modelos, y tampoco conecta GitHub o Slack por ti.
