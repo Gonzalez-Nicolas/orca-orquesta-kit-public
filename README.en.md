@@ -33,6 +33,8 @@ The alternative to this team is a single session of an agent that launches its o
 - You can combine them: orchestrate the project and make minimal changes in a single session.
 - These are usage recommendations, not the result of a measured comparison. To decide with data, do the same task both ways and add up the tokens of every session, including coordinator and verifier. You can record them in [metrics.md](docs/metrics.md).
 
+In one test with the same task, a team with one coordinator and a free verifier spent 182,573 paid tokens and took 23 minutes. Another, with two coordinators and a paid verifier, spent 437,104 and took 43. Writing the code cost almost the same in both: the difference was in coordinating and verifying. The more expensive team delivered a slightly better final version, after one round of fixes. It is a single task and both sides were teams, so it doesn't tell whether to orchestrate or use a single model. It does suggest using few coordinators and a free verifier when possible.
+
 ## Install in 2 steps
 
 Requirements: Orca installed, Claude Code available and knowing how to create a bot. The kit doesn't install Orca or providers, and doesn't connect GitHub or Slack for you.
